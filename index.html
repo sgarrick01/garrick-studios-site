@@ -8,7 +8,11 @@
 <meta property="og:title" content="Garrick Studios | The future, built properly">
 <meta property="og:description" content="Booking journeys, websites and apps. AI speed, old-school craft.">
 <meta name="theme-color" content="#120E0C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120E0C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black,Arial' font-style='italic' font-weight='900' font-size='38' fill='%23FF6A2B'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://garrickstudios.com/og-image.png">
+<meta property="og:url" content="https://garrickstudios.com/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +38,9 @@ button{cursor:pointer;font:inherit}
 .btn-solid{background:var(--accent);color:var(--bg);box-shadow:0 0 28px rgba(255,106,43,.35)}
 .btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
 .btn-line{border:1px solid var(--text);color:var(--text);background:transparent}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:44px;width:auto}
+@media (max-width:520px){.brand img{height:36px}}
 header{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav nav{display:flex;align-items:center;gap:28px}
@@ -50,7 +57,7 @@ header{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line2)
 .console{flex:1 1 380px;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .console-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
 .led{background:#0A0706;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:76px;display:flex;flex-direction:column;justify-content:center;font-family:'Share Tech Mono',ui-monospace,monospace;color:var(--led);text-shadow:0 0 14px rgba(255,140,40,.55)}
-.led-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(24px,2.6vw,34px)}
+.led-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(22px,2.6vw,34px);white-space:nowrap}
 .led-done{display:flex;flex-direction:column;gap:6px}
 .led-done .big{font-size:clamp(28px,3vw,38px)}
 .led-done .small{font-size:14px;letter-spacing:.1em}
@@ -84,7 +91,7 @@ footer{padding-top:32px;padding-bottom:32px;border-top:1px solid var(--line2)}
 
 <header class="pad">
 <div class="wrap nav">
-<a href="#top" class="k chrome" style="font-size:28px;text-decoration:none">Garrick Studios</a>
+<a href="#top" class="brand" aria-label="Garrick Studios home"><picture><source media="(max-width:520px)" srcset="/logo-mark.png"><img src="/logo.png" alt="Garrick Studios" width="289" height="44"></picture></a>
 <nav>
 <a href="#idea" class="m navlink">The idea</a>
 <a href="#build" class="m navlink">What we build</a>
@@ -206,7 +213,7 @@ footer{padding-top:32px;padding-bottom:32px;border-top:1px solid var(--line2)}
 
 <footer class="pad">
 <div class="wrap foot">
-<span class="k chrome" style="font-size:22px">Garrick Studios</span>
+<img src="/logo.png" alt="Garrick Studios" width="197" height="30" loading="lazy" style="display:block;height:30px;width:auto">
 <span class="m" style="font-size:13px;color:var(--dim)">© <span id="year">2026</span> Garrick Studios</span>
 </div>
 </footer>
