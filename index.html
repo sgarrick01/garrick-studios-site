@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garrick Studios | The future, built properly</title>
+<meta name="description" content="Garrick Studios builds booking journeys, websites and apps. AI speed, with the architecture, integrations, CRM, security and conversion experience to build them properly.">
+<meta property="og:title" content="Garrick Studios | The future, built properly">
+<meta property="og:description" content="Booking journeys, websites and apps. AI speed, old-school craft.">
+<meta name="theme-color" content="#120E0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120E0C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black,Arial' font-style='italic' font-weight='900' font-size='38' fill='%23FF6A2B'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120E0C;--panel:#1C1512;--line:#3A2A20;--line2:#2A201A;--text:#F3E9DC;--muted:#C9BCAB;--dim:#B8AA99;--accent:#FF6A2B;--led:#FFB347}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--text)}a:hover{color:#fff}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+button{cursor:pointer;font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.k{font-family:Kanit,Impact,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+.m{font-family:'Share Tech Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em}
+.chrome{background:linear-gradient(180deg,#FFFFFF 0%,#E4E7EB 36%,#8E949B 50%,#F3F5F7 64%,#B9BEC4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-right:.08em}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+.section{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px);border-top:1px solid var(--line2)}
+.eyebrow{margin:0;font-size:15px;color:var(--accent)}
+.h2{margin:0;font-size:clamp(42px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:6px;font-size:15px;text-decoration:none;border:0}
+.btn-solid{background:var(--accent);color:var(--bg);box-shadow:0 0 28px rgba(255,106,43,.35)}
+.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-line{border:1px solid var(--text);color:var(--text);background:transparent}
+header{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav nav{display:flex;align-items:center;gap:28px}
+.navlink{font-size:14px;text-decoration:none}
+@media (max-width:720px){.navlink{display:none}}
+.hero{position:relative;overflow:hidden;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(160px,16vw,220px)}
+.grid{position:absolute;left:-30%;right:-30%;bottom:0;height:420px;background-image:linear-gradient(rgba(255,106,43,.7) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,106,43,.7) 1.5px,transparent 1.5px);background-size:72px 56px;transform:perspective(600px) rotateX(58deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 90%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 90%);pointer-events:none}
+.horizon{position:absolute;left:0;right:0;bottom:120px;height:2px;background:rgba(255,140,60,.55);box-shadow:0 0 24px 6px rgba(255,106,43,.35);pointer-events:none}
+.hero-inner{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-copy{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{margin:0;font-size:clamp(46px,6.4vw,96px)}
+.lead{margin:0;max-width:580px;font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--muted)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.console{flex:1 1 380px;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.console-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+.led{background:#0A0706;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:76px;display:flex;flex-direction:column;justify-content:center;font-family:'Share Tech Mono',ui-monospace,monospace;color:var(--led);text-shadow:0 0 14px rgba(255,140,40,.55)}
+.led-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(24px,2.6vw,34px)}
+.led-done{display:flex;flex-direction:column;gap:6px}
+.led-done .big{font-size:clamp(28px,3vw,38px)}
+.led-done .small{font-size:14px;letter-spacing:.1em}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.label{font-size:13px;color:var(--dim)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1px solid #4A372A;background:transparent;color:var(--text)}
+.icon-btn:hover{border-color:var(--text)}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 70px;min-height:44px;border-radius:8px;border:1px solid #4A372A;background:transparent;color:var(--text);font-size:15px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.book{min-height:56px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);font-size:16px;box-shadow:0 0 28px rgba(255,106,43,.35)}
+.again{min-height:52px;border-radius:8px;border:1px solid var(--text);background:transparent;color:var(--text);font-size:15px}
+[hidden]{display:none!important}
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.card{flex:1 1 380px;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.card h3{margin:0;font-size:44px}
+.card ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.5;color:var(--muted)}
+.card li{padding:12px 0;border-top:1px solid var(--line2)}
+.both{margin:auto 0 0;padding-top:16px;font-size:32px;color:var(--accent)}
+.track{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.track:last-child{border-bottom:1px solid var(--line)}
+.track .no{flex:0 0 48px;font-size:16px;color:var(--accent)}
+.track h3{flex:1 1 340px;margin:0;font-size:clamp(32px,4vw,56px)}
+.track p{flex:1 1 320px;max-width:480px;margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.cta{display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center;max-width:900px;margin:0 auto}
+footer{padding-top:32px;padding-bottom:32px;border-top:1px solid var(--line2)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+
+<header class="pad">
+<div class="wrap nav">
+<a href="#top" class="k chrome" style="font-size:28px;text-decoration:none">Garrick Studios</a>
+<nav>
+<a href="#idea" class="m navlink">The idea</a>
+<a href="#build" class="m navlink">What we build</a>
+<a href="#contact" class="m btn btn-solid" style="min-height:46px;padding:0 22px;font-size:14px">Start a project</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero pad">
+<div class="grid" aria-hidden="true"></div>
+<div class="horizon" aria-hidden="true"></div>
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="m eyebrow">Websites · Booking journeys · Apps</p>
+<h1 class="k">The future, <span class="chrome">built properly.</span></h1>
+<p class="lead">AI made code easy. It didn't make it good. Garrick Studios pairs AI speed with years of know-how in architecture, integrations, CRM, security and conversion, so what we build works properly from day one.</p>
+<div class="btns">
+<a href="#contact" class="m btn btn-solid">Start a project</a>
+<a href="#build" class="m btn btn-line">What we build</a>
+</div>
+</div>
+
+<div class="console" aria-label="Booking demo">
+<div class="m console-top"><span>Try it: book in 3 taps</span><span style="color:var(--accent)">● Live demo</span></div>
+<div class="led" aria-live="polite">
+<div class="led-row" id="ledRow"><span id="ledDate"></span><span id="ledTime"></span><span id="ledGuests"></span></div>
+<div class="led-done" id="ledDone" hidden><span class="big">CONFIRMED</span><span class="small" id="ledSummary"></span></div>
+</div>
+
+<div id="controls" style="display:flex;flex-direction:column;gap:18px">
+<div class="step">
+<span class="m label">1 · Date</span>
+<div style="display:flex;gap:8px">
+<button class="icon-btn" id="prevDay" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="icon-btn" id="nextDay" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="m label">2 · Time</span>
+<div class="times" id="times"></div>
+</div>
+<div class="step">
+<span class="m label">3 · Guests</span>
+<div style="display:flex;align-items:center;gap:8px">
+<button class="icon-btn" id="fewer" aria-label="Fewer guests"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<span class="m" id="guestCount" style="min-width:32px;text-align:center;font-size:17px"></span>
+<button class="icon-btn" id="more" aria-label="More guests"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</div>
+<button class="m book" id="book">Book it</button>
+</div>
+
+<div id="done" hidden style="display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:17px;line-height:1.6;color:var(--muted)">Three taps, done. That's the standard we build to.</p>
+<button class="m again" id="again">Try again</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="idea" class="section pad">
+<div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p class="m eyebrow">The idea</p>
+<h2 class="k h2" style="max-width:980px">Old-school craft. <span class="chrome">Future-speed build.</span></h2>
+</div>
+<div class="cards">
+<div class="card">
+<span class="m" style="font-size:13px;color:var(--led)">From the past</span>
+<h3 class="k">Experience</h3>
+<ul>
+<li>Architecture that's built to grow</li>
+<li>Integrations that actually talk to each other</li>
+<li>A CRM that remembers every customer</li>
+<li>Security done properly from day one</li>
+<li>Journeys designed to get the booking</li>
+</ul>
+</div>
+<div class="card">
+<span class="m" style="font-size:13px;color:var(--led)">From the future</span>
+<h3 class="k">AI speed</h3>
+<ul>
+<li>Working prototypes in days, not months</li>
+<li>Lower build costs</li>
+<li>Quick changes when you need them</li>
+</ul>
+<p class="k both">You get both.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="build" class="section pad">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p class="m eyebrow">Side A</p>
+<h2 class="k h2">What we build.</h2>
+</div>
+<div>
+<div class="track"><span class="m no">A1</span><h3 class="k">Booking journeys</h3><p>Checkouts built on your booking system's API, designed so fewer people drop off between browsing and paying.</p></div>
+<div class="track"><span class="m no">A2</span><h3 class="k">Websites</h3><p>Fast, secure sites that rank well and plug into the tools you already use.</p></div>
+<div class="track"><span class="m no">A3</span><h3 class="k">Apps and ideas</h3><p>Got an idea for an app? We'll turn it into a working prototype you can put in front of customers, then build it properly.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="section pad">
+<div class="cta">
+<p class="m eyebrow">Next stop</p>
+<h2 class="k" style="margin:0;font-size:clamp(44px,6.4vw,96px)">Got an idea? <span class="chrome">Let's build it properly.</span></h2>
+<p style="margin:0;max-width:560px;font-size:18px;line-height:1.6;color:var(--muted)">Tell us what you're building and we'll show you what it could look like.</p>
+<!-- Swap YOUR_EMAIL below for your real address (both places) -->
+<a href="mailto:YOUR_EMAIL?subject=New%20project" class="m btn btn-solid" style="min-height:56px;padding:0 32px;margin-top:8px">Book a call</a>
+<p class="m" style="margin:0;font-size:15px;color:var(--dim)">YOUR_EMAIL</p>
+</div>
+</section>
+</main>
+
+<footer class="pad">
+<div class="wrap foot">
+<span class="k chrome" style="font-size:22px">Garrick Studios</span>
+<span class="m" style="font-size:13px;color:var(--dim)">© <span id="year">2026</span> Garrick Studios</span>
+</div>
+</footer>
+
+<script>
+(function () {
+  var DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  var MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  var TIMES = ['09:00','10:30','13:00','16:30'];
+  var s = { day: 1, time: '10:30', guests: 2, booked: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var timesEl = $('times');
+  TIMES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.className = 'm chip';
+    b.textContent = t;
+    b.addEventListener('click', function () { s.time = t; render(); });
+    timesEl.appendChild(b);
+  });
+
+  function dateText() {
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + s.day);
+    return DAYS[d.getDay()] + ' ' + String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()];
+  }
+
+  function render() {
+    var dt = dateText();
+    var g = String(s.guests).padStart(2, '0');
+    $('ledDate').textContent = dt;
+    $('ledTime').textContent = s.time;
+    $('ledGuests').textContent = '×' + g;
+    $('guestCount').textContent = g;
+    $('ledSummary').textContent = dt + ' · ' + s.time + ' · ' + g + ' GUESTS';
+    Array.prototype.forEach.call(timesEl.children, function (b) {
+      b.setAttribute('aria-pressed', b.textContent === s.time ? 'true' : 'false');
+    });
+    $('ledRow').hidden = s.booked;
+    $('ledDone').hidden = !s.booked;
+    $('controls').hidden = s.booked;
+    $('done').hidden = !s.booked;
+  }
+
+  $('prevDay').addEventListener('click', function () { s.day = Math.max(0, s.day - 1); render(); });
+  $('nextDay').addEventListener('click', function () { s.day = Math.min(90, s.day + 1); render(); });
+  $('fewer').addEventListener('click', function () { s.guests = Math.max(1, s.guests - 1); render(); });
+  $('more').addEventListener('click', function () { s.guests = Math.min(12, s.guests + 1); render(); });
+  $('book').addEventListener('click', function () { s.booked = true; render(); $('again').focus(); });
+  $('again').addEventListener('click', function () { s.booked = false; render(); $('book').focus(); });
+
+  $('year').textContent = new Date().getFullYear();
+  render();
+})();
+</script>
+</body>
+</html>
