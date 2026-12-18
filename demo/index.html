@@ -170,9 +170,42 @@ legend{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:upperc
 .avatar{flex:0 0 40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
 .link{margin-left:auto;background:none;border:0;color:var(--accent);font-weight:600;min-height:44px;padding:0 4px;white-space:nowrap}
 .btn .spin{flex:0 0 auto}
+.plans{padding:72px 0 88px;border-top:1px solid var(--line)}
+.plans-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.plans-head h2{margin:8px 0 0;font-size:clamp(44px,7vw,88px)}
+.calc{flex:0 1 420px;display:flex;flex-direction:column;gap:10px}
+.calc-q{margin:0;font-weight:700}
+.seg.freq{display:flex}
+.seg.freq button{flex:1;min-height:44px;font-size:16px;font-weight:700}
+.calc-out{margin:0;font-size:15px;color:var(--muted);min-height:3em}
+.offer{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:22px;padding:28px;margin-bottom:28px}
+.offer .eyebrow{color:#CFC8BD}
+.offer h3{margin:6px 0 4px;font-size:clamp(40px,6vw,64px)}
+.offer p{margin:0;color:#CFC8BD}
+.offer-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.offer-buy .big{display:block;font-size:52px;font-stretch:68%;font-weight:850;line-height:1}
+.offer-buy .small{font-size:14px;color:#CFC8BD}
+.tiers{display:flex;flex-wrap:wrap;gap:20px}
+.tier{flex:1 1 260px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:8px;position:relative}
+.tier.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.badge{position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.badge.soft{background:var(--ink)}
+.tier h3{margin:0;font-size:20px;font-weight:700}
+.tier .amt{font-size:46px;font-stretch:68%;font-weight:850;line-height:1}
+.tier .amt small{font-size:16px;font-weight:500;color:var(--muted);font-stretch:100%}
+.tier .pc{font-size:15px;font-weight:700;color:var(--accent)}
+.tier ul{margin:6px 0 12px;padding:0;list-style:none;font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.tier li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:middle}
+.tier .btn{margin-top:auto;width:100%}
+.nudge{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#FBF1EC;border:1px solid #EBC9BA;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:-8px}
+.nudge button{background:none;border:0;color:var(--accent);font-weight:700;min-height:44px;white-space:nowrap}
+.opt .o .flag{display:inline-block;margin-left:6px;font-size:11px;line-height:1.5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:2px 7px;border-radius:999px;vertical-align:2px}
+.opt.addon{margin:0;border-style:dashed}
+.opt.addon:has(input:checked){border-style:solid}
 footer.site{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer.site a{font-weight:600;color:var(--ink)}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -187,6 +220,7 @@ footer.site a{font-weight:600;color:var(--ink)}
 <a href="#top" class="logo" aria-label="Halden Strength Club home"><b>HALDEN</b><span>Strength Club</span></a>
 <nav class="hnav" aria-label="Main">
 <a class="l" href="#schedule">Timetable</a>
+<a class="l" href="#plans">Prices</a>
 <a class="l" href="#new">New here?</a>
 <a class="btn sm accent" href="#schedule">Book a class</a>
 </nav>
@@ -204,6 +238,7 @@ footer.site a{font-weight:600;color:var(--ink)}
 </div>
 </div></section>
 
+<div class="tt">
 <div class="toolbar" id="schedule"><div class="wrap">
 <div class="days" id="days" role="group" aria-label="Choose a day"></div>
 <div class="filters">
@@ -232,6 +267,24 @@ footer.site a{font-weight:600;color:var(--ink)}
 </ol>
 </div>
 </aside>
+</div></section>
+</div>
+
+<section class="plans" id="plans"><div class="wrap">
+<div class="plans-head">
+<div><p class="eyebrow">Memberships &amp; passes</p><h2 class="display">Pick how you train.</h2></div>
+<div class="calc">
+<p class="calc-q" id="freqLabel">How often will you train?</p>
+<div class="seg freq" id="freq" role="group" aria-labelledby="freqLabel"></div>
+<p class="calc-out" id="calcOut" aria-live="polite"></p>
+</div>
+</div>
+<div class="offer">
+<div><p class="eyebrow">New here</p><h3 class="display">Intro week</h3><p>7 classes in 14 days. Try everything before you commit.</p></div>
+<div class="offer-buy"><div><span class="big">£25</span><span class="small">That's £3.57 a class</span></div><button class="btn accent" data-plan="introweek">Start intro week</button></div>
+</div>
+<div class="tiers" id="tiers"></div>
+<p class="note" style="margin-top:16px">Drop-in classes are £16. Prices are for this fictional demo studio.</p>
 </div></section>
 </main>
 
@@ -391,6 +444,8 @@ document.addEventListener('click', function(e){
   else if (t.id === 'reset'){ state.type = 'All'; state.time = 'any'; renderFilters(); renderList(); }
   else if (t.id === 'retry'){ load(); }
   else if (t.dataset.book){ openSheet(+t.dataset.book); }
+  else if (t.dataset.plan){ openPlan(t.dataset.plan); }
+  else if (t.dataset.f){ state.freq = +t.dataset.f; renderPlans(); }
 });
 
 /* booking sheet */
@@ -406,118 +461,216 @@ sheet.addEventListener('close', function(){ document.body.classList.remove('lock
 sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
 $('closeSheet').addEventListener('click', closeSheet);
 
-state.mode = 'new'; state.member = null;
+state.mode = 'new'; state.member = null; state.freq = 3; state.plan = null;
+var PRICES = { drop: 16, intro: 0, introweek: 25, addon: 10, pack: 0 };
 
-function summaryHTML(c, wl){
-  return '<div class="sum"><p class="eyebrow">'+esc(fmtDay(c.start,true))+'</p><h3 class="display">'+esc(c.name)+'</h3>'
-    + '<div class="meta"><span>'+fmtTime(c.start)+'–'+fmtTime(c.end)+'</span><span>'+esc(c.coach)+'</span><span>'+(wl?'Full, waitlist open':left(c)+' of '+c.capacity+' spaces left')+'</span></div>'
-    + '<p class="desc">'+esc(c.desc)+'</p></div>';
+/* Sample pricing options. In the live version these come from Mindbody:
+   passes and intro offers from GET /sale/services, memberships from GET /sale/contracts. */
+var PLANS = [
+  { id:'introweek', kind:'pass', name:'Intro week', price:25, classes:7, note:'7 classes in 14 days', perks:[] },
+  { id:'pack10', kind:'pass', name:'10-class pack', price:130, classes:10, note:'Use within 6 months', perks:['10 classes, any type','Use within 6 months','Book up to 14 days ahead'] },
+  { id:'monthly', kind:'membership', name:'Unlimited monthly', price:119, per:'month', note:'Rolling monthly, cancel with 30 days\' notice', perks:['Unlimited classes and open gym','Rolling monthly','Cancel with 30 days\' notice'] },
+  { id:'annual', kind:'membership', name:'Unlimited annual', price:1190, per:'year', note:'Two months free compared with monthly', perks:['Everything in monthly','Two months free','Freeze up to 4 weeks a year'] }
+];
+function planById(id){ return PLANS.filter(function(p){ return p.id === id; })[0]; }
+function money(n){ var r = Math.round(n*100)/100; return '£' + (r % 1 ? r.toFixed(2) : r.toLocaleString('en-GB')); }
+
+/* ----- pricing section ----- */
+function renderPlans(){
+  var f = state.freq, s = f * 52 / 12, payg = PRICES.drop * s, pack = 13 * s, monthly = 119, annualMo = 1190 / 12;
+  var best = pack <= monthly ? 'pack10' : 'monthly';
+  $('freq').innerHTML = [1,2,3,4,5].map(function(n){ return '<button type="button" data-f="'+n+'" aria-pressed="'+(n===f)+'">'+n+'×</button>'; }).join('');
+  $('calcOut').textContent = best === 'pack10'
+    ? 'At ' + f + (f === 1 ? ' class' : ' classes') + ' a week, the 10-class pack fits best: £13 a class, about ' + money(Math.round(payg - pack)) + ' a month less than drop-ins.'
+    : 'At ' + f + ' classes a week, Unlimited fits best: ' + money(monthly / s) + ' a class, about ' + money(Math.round(payg - monthly)) + ' a month less than drop-ins. On annual it\'s ' + money(annualMo / s) + ' a class.';
+  var per = { pack10: '£13 a class', monthly: money(monthly / s) + ' a class at ' + f + '× a week', annual: money(annualMo / s) + ' a class at ' + f + '× a week' };
+  $('tiers').innerHTML = ['pack10','monthly','annual'].map(function(id){
+    var p = planById(id), isBest = id === best;
+    var badge = isBest ? '<span class="badge">Best for you</span>' : id === 'annual' ? '<span class="badge soft">2 months free</span>' : '';
+    return '<article class="tier'+(isBest?' best':'')+'">' + badge
+      + '<h3>'+p.name+'</h3>'
+      + '<div class="amt">'+money(p.price)+(p.per?'<small> / '+p.per+'</small>':'')+'</div>'
+      + '<div class="pc">'+per[id]+'</div>'
+      + '<ul>'+p.perks.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'
+      + '<button class="btn '+(isBest?'accent':'ghost')+'" data-plan="'+id+'">'+(p.kind==='membership'?'Start membership':'Buy pack')+'</button></article>';
+  }).join('');
 }
-function renderForm(c){
-  var wl = left(c) === 0, member = state.mode === 'member', m = state.member;
-  $('sheetTitle').textContent = wl ? 'Join the waitlist' : 'Book a class';
-  var html = '<form class="sheet-body" id="bookForm" novalidate>' + summaryHTML(c, wl)
-    + '<div class="seg wide" role="group" aria-label="Who is booking?"><button type="button" data-mode="new" aria-pressed="'+!member+'">New here</button><button type="button" data-mode="member" aria-pressed="'+member+'">I\'m a member</button></div>';
-  var label = wl ? 'Join waitlist' : 'Confirm booking', total = '£0', ready = true;
 
-  if (member && !m){
-    ready = false; label = 'Sign in to continue'; total = '–';
-    html += '<div class="sum"><p class="eyebrow">Members</p><p style="margin:8px 0 16px">Sign in with your Mindbody account to book with your pass or membership.</p>'
-      + '<button type="button" class="btn" id="mbSignIn" style="width:100%">Continue with Mindbody</button>'
-      + '<p class="note" style="margin-top:12px">In the live version this opens Mindbody\'s secure sign-in and brings you straight back here. It\'s skipped in this demo.</p></div>';
-  } else if (member){
-    html += '<div class="who"><span class="avatar" aria-hidden="true">'+m.first[0]+m.last[0]+'</span><span><b>'+esc(m.first+' '+m.last)+'</b><br><small>'+esc(m.pass)+' · '+m.credits+' classes left</small></span><button type="button" class="link" id="signOut">Not you?</button></div>';
-    if (wl) html += '<p class="note">We\'ll email you the moment a space opens, and you can confirm in one tap.</p>';
-    else {
-      html += '<fieldset><legend>How would you like to book?</legend>'
-        + optHTML('pack','Use my class pack','1 class from your '+esc(m.pass)+'.','1 class',true)
-        + optHTML('drop','Drop-in','Pay for this class only.','£16',false) + '</fieldset>';
-      label = 'Book with my pack'; total = '1 class';
-    }
-  } else {
-    if (wl) html += '<p class="note">We\'ll email you the moment a space opens, and you can confirm in one tap.</p>';
-    else html += '<fieldset><legend>How would you like to book?</legend>'
-      + optHTML('intro','Free intro class','New to Halden? Your first class is on us.','£0',true)
-      + optHTML('drop','Drop-in','Pay for this class only.','£16',false) + '</fieldset>';
-    html += '<fieldset><legend>Your details</legend><div class="grid2">'
-      + fieldHTML('first','First name','text','given-name') + fieldHTML('last','Last name','text','family-name')
-      + '</div><div style="height:12px"></div>' + fieldHTML('email','Email','email','email')
-      + '<label class="check"><input type="checkbox" name="terms" required><span>I agree to the studio\'s booking terms and health waiver.</span></label>'
-      + '<span class="err" id="err-terms"></span>'
-      + '<p class="note" style="margin-top:10px">We only ask for what the studio needs to book you in. No account or password needed.</p></fieldset>';
-  }
-  html += '<p class="note" id="payNote" hidden>In the live version you\'d pay by card through the studio\'s Mindbody account on the next step. That step is skipped in this demo.</p></form>'
-    + '<div class="sheet-foot"><div class="total"><small>Total</small><strong id="total">'+total+'</strong></div>'
+/* ----- shared sheet pieces ----- */
+function identityHTML(){
+  var member = state.mode === 'member', m = state.member, html = '<div class="seg wide" role="group" aria-label="Who is this for?"><button type="button" data-mode="new" aria-pressed="'+!member+'">New here</button><button type="button" data-mode="member" aria-pressed="'+member+'">I\'m a member</button></div>';
+  if (member && !m) return { ready:false, member:true, html: html + '<div class="sum"><p class="eyebrow">Members</p><p style="margin:8px 0 16px">Sign in with your Mindbody account to use your pass or membership.</p><button type="button" class="btn" id="mbSignIn" style="width:100%">Continue with Mindbody</button><p class="note" style="margin-top:12px">In the live version this opens Mindbody\'s secure sign-in and brings you straight back here. It\'s skipped in this demo.</p></div>' };
+  if (member) return { ready:true, member:true, html: html + '<div class="who"><span class="avatar" aria-hidden="true">'+esc(m.first[0]+(m.last[0]||''))+'</span><span><b>'+esc(m.first+' '+m.last)+'</b><br><small>'+esc(passLine(m))+'</small></span><button type="button" class="link" id="signOut">Not you?</button></div>' };
+  return { ready:true, member:false, html: html };
+}
+function passLine(m){ return m.unlimited ? m.pass : m.credits > 0 ? m.pass + ' · ' + m.credits + (m.credits === 1 ? ' class left' : ' classes left') : 'No classes left on your pass'; }
+function detailsHTML(){
+  return '<fieldset><legend>Your details</legend><div class="grid2">'
+    + fieldHTML('first','First name','text','given-name') + fieldHTML('last','Last name','text','family-name')
+    + '</div><div style="height:12px"></div>' + fieldHTML('email','Email','email','email')
+    + '<label class="check"><input type="checkbox" name="terms" required><span>I agree to the studio\'s terms and health waiver.</span></label>'
+    + '<span class="err" id="err-terms"></span>'
+    + '<p class="note" style="margin-top:10px">We only ask for what the studio needs. No account or password needed.</p></fieldset>';
+}
+function footHTML(label, ready){
+  return '<div class="sheet-foot"><div class="total"><small>Total</small><strong id="total">£0</strong></div>'
     + '<button class="btn accent" type="submit" form="bookForm" id="confirm"'+(ready?'':' disabled')+'>'+label+'</button></div>';
-  $('sheetContent').innerHTML = html;
-
-  var form = $('bookForm');
-  form.addEventListener('change', function(){
-    var o = form.querySelector('input[name=opt]:checked'); if (!o) return;
-    $('total').textContent = o.value === 'drop' ? '£16.00' : o.value === 'pack' ? '1 class' : '£0';
-    $('payNote').hidden = o.value !== 'drop';
-    if (member && !wl) $('confirm').textContent = o.value === 'pack' ? 'Book with my pack' : 'Confirm booking';
-  });
-  form.addEventListener('submit', function(e){ e.preventDefault(); if (ready) submit(form, c, wl); });
+}
+function wireIdentity(form, rerender){
   form.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.mode){ state.mode = b.dataset.mode; renderForm(c); focusFirst(); }
+    if (b.dataset.mode){ state.mode = b.dataset.mode; rerender(); focusFirst(); }
     else if (b.id === 'mbSignIn'){
       b.disabled = true; b.innerHTML = '<span class="spin" aria-hidden="true"></span>Signing in…';
-      setTimeout(function(){ state.member = { first:'Alex', last:'Morgan', pass:'10-class pack', credits:6 }; renderForm(c); focusFirst(); }, 900);
+      setTimeout(function(){ state.member = { first:'Alex', last:'Morgan', pass:'10-class pack', credits:6 }; rerender(); focusFirst(); }, 900);
     }
-    else if (b.id === 'signOut'){ state.member = null; renderForm(c); focusFirst(); }
+    else if (b.id === 'signOut'){ state.member = null; rerender(); focusFirst(); }
   });
 }
+function validDetails(form){
+  var ok = true, firstBad = null;
+  var bad = function(n, msg){ var el = form.elements[n]; $('err-'+n).textContent = msg; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (msg){ ok = false; firstBad = firstBad || el; } };
+  bad('first', form.elements.first.value.trim() ? '' : 'Please add your first name.');
+  bad('last', form.elements.last.value.trim() ? '' : 'Please add your last name.');
+  bad('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim()) ? '' : 'Please add a valid email address.');
+  bad('terms', form.elements.terms.checked ? '' : 'Please agree to the terms to continue.');
+  if (!ok){ firstBad.focus(); return null; }
+  return { first: form.elements.first.value.trim(), last: form.elements.last.value.trim() };
+}
+function busy(wl){ var b = $('confirm'); b.disabled = true; b.innerHTML = '<span class="spin" aria-hidden="true"></span>' + (wl ? 'Joining…' : 'One moment…'); }
 function focusFirst(){
   var el = sheet.querySelector('input[name=opt]:checked') || sheet.querySelector('#mbSignIn') || sheet.querySelector('#f-first') || sheet.querySelector('[data-mode][aria-pressed=true]');
   if (el) el.focus();
 }
-function optHTML(v, t, s, p, on){ return '<label class="opt"><input type="radio" name="opt" value="'+v+'"'+(on?' checked':'')+'><span class="o"><b>'+t+'</b><span>'+s+'</span></span><span class="p">'+p+'</span></label>'; }
+function optHTML(v, t, s, p, on, flag){ return '<label class="opt"><input type="radio" name="opt" value="'+v+'"'+(on?' checked':'')+'><span class="o"><b>'+t+(flag?' <span class="flag">'+flag+'</span>':'')+'</b><span>'+s+'</span></span><span class="p">'+p+'</span></label>'; }
 function fieldHTML(n, l, type, ac){ return '<div class="field"><label for="f-'+n+'">'+l+'</label><input id="f-'+n+'" name="'+n+'" type="'+type+'" autocomplete="'+ac+'" required aria-describedby="err-'+n+'"><span class="err" id="err-'+n+'"></span></div>'; }
 
-function submit(form, c, wl){
-  var member = state.mode === 'member' && state.member, first;
-  if (member){ first = state.member.first; }
-  else {
-    var ok = true, firstBad = null;
-    var bad = function(n, msg){ var el = form.elements[n]; $('err-'+n).textContent = msg; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (msg){ ok = false; firstBad = firstBad || el; } };
-    bad('first', form.elements.first.value.trim() ? '' : 'Please add your first name.');
-    bad('last', form.elements.last.value.trim() ? '' : 'Please add your last name.');
-    bad('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim()) ? '' : 'Please add a valid email address.');
-    bad('terms', form.elements.terms.checked ? '' : 'Please agree to the terms to continue.');
-    if (!ok){ firstBad.focus(); return; }
-    first = form.elements.first.value.trim();
+/* ----- class booking ----- */
+function renderForm(c){
+  state.plan = null;
+  var wl = left(c) === 0, id = identityHTML(), m = state.member;
+  $('sheetTitle').textContent = wl ? 'Join the waitlist' : 'Book a class';
+  var html = '<form class="sheet-body" id="bookForm" novalidate>' + summaryHTML(c, wl) + id.html;
+  if (id.ready){
+    if (wl) html += '<p class="note">We\'ll email you the moment a space opens, and you can confirm in one tap.</p>';
+    else if (id.member){
+      var canUse = m.unlimited || m.credits > 0;
+      html += '<fieldset><legend>How would you like to book?</legend>'
+        + (canUse ? optHTML('pack', m.unlimited ? 'Use my membership' : 'Use my '+esc(m.pass), m.unlimited ? 'Included in your unlimited plan.' : '1 class from your pass.', m.unlimited ? 'Included' : '1 class', true) : '')
+        + optHTML('drop','Drop-in','Pay for this class only.','£16',!canUse) + '</fieldset>';
+    } else {
+      html += '<fieldset><legend>How would you like to book?</legend>'
+        + optHTML('intro','Free intro class','Your first class is on us.','£0',true)
+        + optHTML('introweek','Intro week','This class plus 6 more in 14 days.','£25',false,'Best value')
+        + optHTML('drop','Drop-in','Pay for this class only.','£16',false)
+        + '</fieldset><div class="nudge" id="nudge" hidden><span>For £9 more, Intro week gets you this class plus 6 more.</span><button type="button" id="switchIntro">Switch</button></div>';
+    }
+    if (!wl) html += '<label class="opt addon"><input type="checkbox" name="addon"><span class="o"><b>Add the recovery suite</b><span>30 minutes of sauna and cold plunge after class.</span></span><span class="p">+£10</span></label>';
+    if (!id.member) html += detailsHTML();
   }
-  var opt = form.querySelector('input[name=opt]:checked'), usePack = member && opt && opt.value === 'pack';
-  var btn = $('confirm'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>' + (wl ? 'Joining…' : 'Booking…');
+  html += '<p class="note" id="payNote" hidden>In the live version you\'d pay by card through the studio\'s Mindbody account on the next step. That step is skipped in this demo.</p></form>';
+  $('sheetContent').innerHTML = html + footHTML(wl ? 'Join waitlist' : 'Confirm booking', id.ready);
+  var form = $('bookForm');
+  wireIdentity(form, function(){ renderForm(c); });
+  form.addEventListener('change', function(){ updateBooking(form, wl); });
+  form.addEventListener('click', function(e){ if (e.target.id === 'switchIntro'){ form.querySelector('input[value=introweek]').checked = true; updateBooking(form, wl); } });
+  form.addEventListener('submit', function(e){ e.preventDefault(); if (id.ready) submitBooking(form, c, wl); });
+  updateBooking(form, wl);
+}
+function updateBooking(form, wl){
+  var o = form.querySelector('input[name=opt]:checked'), v = o ? o.value : 'none', add = form.elements.addon && form.elements.addon.checked;
+  var cash = (PRICES[v] || 0) + (add ? PRICES.addon : 0);
+  var t = v === 'pack' && !(state.member && state.member.unlimited) ? (add ? '1 class + £10' : '1 class') : money(cash);
+  if ($('total')) $('total').textContent = wl ? '£0' : t;
+  if ($('payNote')) $('payNote').hidden = !(cash > 0);
+  if ($('nudge')) $('nudge').hidden = v !== 'drop';
+  if (!wl && $('confirm') && !$('confirm').disabled) $('confirm').textContent = cash > 0 ? 'Continue to payment' : v === 'pack' ? (state.member && state.member.unlimited ? 'Book with my membership' : 'Book with my pass') : 'Confirm booking';
+}
+function submitBooking(form, c, wl){
+  var member = state.mode === 'member' && state.member, who = member ? state.member : validDetails(form);
+  if (!who) return;
+  var o = form.querySelector('input[name=opt]:checked'), v = o ? o.value : 'none', add = !!(form.elements.addon && form.elements.addon.checked);
+  busy(wl);
   /* Live version (in the Cloudflare Worker, with a staff user token):
-     new person: POST /client/addclient, then POST /class/addclienttoclass
-     member: signed in via Mindbody's sign-in, then POST /class/addclienttoclass using their pass */
+     new person: POST /client/addclient; intro week or drop-in: POST /sale/checkoutshoppingcart;
+     then POST /class/addclienttoclass. Members sign in with Mindbody first. */
   setTimeout(function(){
     state.booked[c.id] = wl ? 'waitlist' : 'booked';
     if (!wl) c.booked += 1;
-    if (usePack && !wl) state.member.credits -= 1;
-    success(c, wl, first, member ? (usePack && !wl ? 'pack' : 'member') : 'new');
+    if (member && v === 'pack' && !state.member.unlimited) state.member.credits -= 1;
+    if (!member && v === 'introweek'){ state.member = { first: who.first, last: who.last, pass: 'Intro week', credits: 6 }; state.mode = 'member'; }
+    var lines = [];
+    if (wl) lines.push('We\'ll email you if a space opens.');
+    else if (v === 'introweek'){ var e = new Date(); e.setDate(e.getDate() + 14); lines.push('Your intro week has started: 6 more classes to use by ' + e.toLocaleDateString('en-GB',{ day:'numeric', month:'long' }) + '. You\'re signed in, so your next booking takes one tap.'); }
+    else if (member && v === 'pack') lines.push(state.member.unlimited ? 'Included in your membership.' : 'That used 1 class from your pass. You have ' + state.member.credits + ' left.');
+    else lines.push('A confirmation email is on its way.');
+    if (add) lines.push('Recovery suite booked for straight after class.');
+    successClass(c, wl, who.first, lines.join(' '));
   }, 700);
 }
-function success(c, wl, first, kind){
-  var after = wl ? 'We\'ll email you if a space opens.'
-    : kind === 'pack' ? 'That used 1 class from your pack. You have ' + state.member.credits + ' left.'
-    : kind === 'member' ? 'A confirmation email is on its way.'
-    : 'A confirmation email is on its way, with a link to set up your Mindbody account if you\'d like to manage bookings yourself.';
+function successClass(c, wl, first, after){
   $('sheetTitle').textContent = wl ? 'You\'re on the list' : 'Booking confirmed';
-  $('sheetContent').innerHTML = '<div class="sheet-body"><div class="done">'
-    + '<span class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>'
+  $('sheetContent').innerHTML = '<div class="sheet-body"><div class="done">' + tickHTML()
     + '<h3 class="display">'+(wl?'On the waitlist, ':'See you there, ')+esc(first)+'.</h3>'
     + '<div class="sum" style="width:100%"><p class="eyebrow">'+esc(fmtDay(c.start,true))+'</p><h3 class="display" style="font-size:28px">'+esc(c.name)+'</h3>'
     + '<div class="meta"><span>'+fmtTime(c.start)+'–'+fmtTime(c.end)+'</span><span>'+esc(c.coach)+'</span></div></div>'
-    + '<p class="note">'+after+' In the live version this booking goes straight into the studio\'s Mindbody account.</p>'
+    + '<p class="note">'+after+' In the live version this goes straight into the studio\'s Mindbody account.</p>'
     + '<div class="row">'+(wl?'':'<button class="btn" id="ics">Add to calendar</button>')+'<button class="btn ghost" id="another">Book another class</button></div>'
     + '</div></div>';
   var ics = $('ics'); if (ics) ics.addEventListener('click', function(){ downloadICS(c); });
   $('another').addEventListener('click', closeSheet);
   ($('ics') || $('another')).focus();
+}
+function tickHTML(){ return '<span class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>'; }
+
+/* ----- buying a pass or membership ----- */
+function openPlan(pid){
+  var p = planById(pid); if (!p) return;
+  state.plan = p; renderPlanForm(p);
+  document.body.classList.add('locked'); sheet.showModal(); focusFirst();
+}
+function renderPlanForm(p){
+  var id = identityHTML(), mem = p.kind === 'membership';
+  $('sheetTitle').textContent = mem ? 'Start your membership' : 'Buy ' + p.name.toLowerCase();
+  var price = money(p.price) + (p.per ? ' a ' + p.per : '');
+  var html = '<form class="sheet-body" id="bookForm" novalidate>'
+    + '<div class="sum"><p class="eyebrow">'+(mem?'Membership':'Pass')+'</p><h3 class="display">'+esc(p.name)+'</h3>'
+    + '<div class="meta"><span>'+price+'</span><span>'+esc(p.note)+'</span></div>'
+    + (p.perks.length ? '<p class="desc">'+p.perks.map(esc).join(' · ')+'</p>' : '<p class="desc">Your first week, your way: try strength, conditioning and mobility before you commit.</p>') + '</div>'
+    + id.html + (id.ready && !id.member ? detailsHTML() : '')
+    + '<p class="note">'+(mem ? 'Starts today. ' + (p.per === 'month' ? 'You\'re billed monthly and can cancel with 30 days\' notice.' : 'Paid once for the year.') : 'Starts the first time you use it.')
+    + ' In the live version you\'d pay by card through the studio\'s Mindbody account on the next step. That step is skipped in this demo.</p></form>';
+  $('sheetContent').innerHTML = html + footHTML(id.ready ? 'Continue to payment' : 'Sign in to continue', id.ready);
+  $('total').textContent = money(p.price);
+  var form = $('bookForm');
+  wireIdentity(form, function(){ renderPlanForm(p); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); if (id.ready) submitPlan(form, p); });
+}
+function submitPlan(form, p){
+  var member = state.mode === 'member' && state.member, who = member ? state.member : validDetails(form);
+  if (!who) return;
+  busy(false);
+  /* Live version: passes via POST /sale/checkoutshoppingcart, memberships via POST /sale/purchasecontract. */
+  setTimeout(function(){
+    var m = member ? state.member : { first: who.first, last: who.last, credits: 0 };
+    var prev = (member && !m.unlimited && m.credits) || 0;
+    if (p.kind === 'membership'){ m.unlimited = true; m.pass = p.name; }
+    else { m.unlimited = false; m.credits = prev + p.classes; m.pass = p.name; }
+    state.member = m; state.mode = 'member';
+    $('sheetTitle').textContent = 'You\'re all set';
+    $('sheetContent').innerHTML = '<div class="sheet-body"><div class="done">' + tickHTML()
+      + '<h3 class="display">Welcome to Halden, '+esc(who.first)+'.</h3>'
+      + '<div class="sum" style="width:100%"><p class="eyebrow">'+(p.kind==='membership'?'Membership':'Pass')+'</p><h3 class="display" style="font-size:28px">'+esc(p.name)+'</h3><div class="meta"><span>'+esc(passLine(m))+'</span></div></div>'
+      + '<p class="note">You\'re signed in, so booking a class now takes one tap. In the live version this purchase goes straight into the studio\'s Mindbody account.</p>'
+      + '<div class="row"><button class="btn accent" id="toTimetable">Book your first class</button></div></div></div>';
+    $('toTimetable').addEventListener('click', function(){ closeSheet(); $('schedule').scrollIntoView(); });
+    $('toTimetable').focus();
+  }, 800);
+}
+function summaryHTML(c, wl){
+  return '<div class="sum"><p class="eyebrow">'+esc(fmtDay(c.start,true))+'</p><h3 class="display">'+esc(c.name)+'</h3>'
+    + '<div class="meta"><span>'+fmtTime(c.start)+'–'+fmtTime(c.end)+'</span><span>'+esc(c.coach)+'</span><span>'+(wl?'Full, waitlist open':left(c)+' of '+c.capacity+' spaces left')+'</span></div>'
+    + '<p class="desc">'+esc(c.desc)+'</p></div>';
 }
 function downloadICS(c){
   var f = function(d){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'; };
@@ -531,7 +684,7 @@ function downloadICS(c){
   document.body.appendChild(a); a.click(); a.remove();
 }
 
-renderDays(); renderFilters(); load();
+renderDays(); renderFilters(); renderPlans(); load();
 </script>
 </body>
 </html>
