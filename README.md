@@ -1,6 +1,6 @@
 # Garrick Studios website
 
-One-page site for Garrick Studios: "Booking experiences, designed and built properly."
+One-page site for Garrick Studios: "We build what your booking system can’t."
 
 - Everything lives in `index.html` (styles and the booking demo script are inline).
 - No build step. Any static host can serve this folder as it is.
