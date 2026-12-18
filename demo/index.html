@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Strength Club · Booking demo by Garrick Studios</title>
+<meta name="description" content="A Mindbody-ready class schedule and booking journey for a fictional strength studio. Built by Garrick Studios.">
+<meta property="og:title" content="Studio booking demo · Garrick Studios">
+<meta property="og:description" content="A modern class schedule and booking journey, built to run on Mindbody.">
+<meta property="og:image" content="https://garrickstudios.com/og-image.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--card:#FFFFFF;--ink:#171614;--muted:#665F57;--line:#E3DCD1;--soft:#EDE7DC;--accent:#9E4426;--accent-2:#7F3419;--ok:#2F6B4F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.display{font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.005em;line-height:.92}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#000}
+.btn.accent{background:var(--accent)}.btn.accent:hover{background:var(--accent-2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn[disabled]{background:var(--soft);color:var(--muted);cursor:not-allowed;border:0}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* demo bar + header */
+.demobar{background:var(--ink);color:#EDE7DC;font-size:13px}
+.demobar .wrap{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.demobar a{color:#fff;font-weight:600}
+header.site{border-bottom:1px solid var(--line);background:var(--bg)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font-stretch:68%;font-weight:900;font-size:30px;letter-spacing:.02em}
+.logo span{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:24px}
+.hnav a.l{font-size:15px;font-weight:500;text-decoration:none;color:var(--muted)}
+.hnav a.l:hover{color:var(--ink)}
+@media (max-width:700px){.hnav a.l{display:none}}
+
+/* hero */
+.hero{padding:48px 0 32px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
+.hero h1{margin:10px 0 0;font-size:clamp(50px,7.5vw,96px)}
+.hero p.lead{margin:0;max-width:420px;font-size:18px;color:var(--muted)}
+.intro{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(245,242,236,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-direction:column;gap:12px}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:64px;min-height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 10px}
+.day small{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.day strong{font-size:22px;font-stretch:75%;font-weight:800;line-height:1.1}
+.day[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed="true"] small{color:#CFC8BD}
+.filters{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (min-width:760px){.chips,.days{margin:0;padding:0}}
+
+/* main layout */
+.main{padding:28px 0 80px}
+.main .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.list{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.aside{flex:1 1 300px;display:flex;flex-direction:column;gap:16px;position:sticky;top:170px}
+@media (max-width:899px){.aside{position:static}}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.dayhead h2{margin:0;font-size:clamp(30px,4vw,40px)}
+.dayhead span{font-size:14px;color:var(--muted)}
+.cls{display:flex;align-items:center;gap:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
+.cls.past{opacity:.55}
+.cls-time{flex:0 0 74px;display:flex;flex-direction:column}
+.cls-time .t{font-size:26px;font-stretch:72%;font-weight:800;line-height:1}
+.cls-time .d{font-size:13px;color:var(--muted);margin-top:4px}
+.cls-main{flex:1 1 200px;min-width:0}
+.cls-main h3{margin:0;font-size:19px;font-weight:700;line-height:1.25}
+.cls-main p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.int{display:inline-flex;gap:3px;margin-top:8px;vertical-align:middle}
+.int i{width:16px;height:4px;border-radius:2px;background:var(--line)}
+.int i.on{background:var(--ink)}
+.cls-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
+.avail{font-size:14px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap}
+.avail.low{color:var(--accent)}
+.avail.full{color:var(--ink)}
+.booked-badge{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:15px;min-height:44px}
+@media (max-width:520px){.cls-cta{width:100%;justify-content:space-between;margin-left:0;padding-top:12px;border-top:1px solid var(--line)}.avail{text-align:left}}
+.skel{height:96px;border-radius:18px;background:linear-gradient(90deg,#ECE6DB 0%,#F4EFE7 50%,#ECE6DB 100%);background-size:200% 100%;animation:sh 1.1s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:0 0}}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:32px 24px;text-align:center}
+.empty p{margin:0 0 14px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:6px 0 8px;font-size:30px}
+.card p{margin:0;color:var(--muted)}
+.card.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.card.dark p,.card.dark .eyebrow{color:#CFC8BD}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.steps b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+
+/* sheet */
+body.locked{overflow:hidden}
+dialog.sheet{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;width:100%;max-width:none;max-height:92vh;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -20px 60px rgba(0,0,0,.25);overflow:hidden;animation:up .25s ease-out}
+dialog.sheet::backdrop{background:rgba(23,22,20,.5)}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:900px){dialog.sheet{top:0;left:auto;height:100%;max-height:none;width:480px;border-radius:0;animation:side .25s ease-out}@keyframes side{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
+.sheet-in{display:flex;flex-direction:column;max-height:92vh;height:100%}
+@media (min-width:900px){.sheet-in{max-height:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet-head h2{margin:0;font-size:17px;font-weight:700}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.sheet-body{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:22px;flex:1}
+.sheet-foot{border-top:1px solid var(--line);padding:16px 20px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.sum h3{margin:6px 0 4px;font-size:34px}
+.sum .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted)}
+.sum .desc{margin:12px 0 0;font-size:15px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding:0}
+.opt{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;margin-bottom:8px}
+.opt input{margin:3px 0 0;width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+.opt .o{flex:1}
+.opt .o b{display:block;font-size:16px}
+.opt .o span{font-size:14px;color:var(--muted)}
+.opt .p{font-weight:700;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field input{min-height:48px;border-radius:12px;border:1px solid #CFC7BA;background:#fff;padding:0 14px;font-size:16px}
+.field input[aria-invalid="true"]{border-color:#B3261E}
+.err{font-size:13px;color:#B3261E;min-height:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:4px}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.note{font-size:13px;color:var(--muted);margin:0}
+.total{display:flex;flex-direction:column}
+.total small{font-size:13px;color:var(--muted)}
+.total strong{font-size:24px;font-stretch:75%;font-weight:800;line-height:1.1}
+.done{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.done h3{margin:0;font-size:44px}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+footer.site{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.site a{font-weight:600;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="demobar"><div class="wrap">
+<span>Demo by Garrick Studios · Fictional studio and sample data · Built to run on Mindbody</span>
+<a href="/">← Back to garrickstudios.com</a>
+</div></div>
+
+<header class="site"><div class="wrap">
+<a href="#top" class="logo" aria-label="Halden Strength Club home"><b>HALDEN</b><span>Strength Club</span></a>
+<nav class="hnav" aria-label="Main">
+<a class="l" href="#schedule">Timetable</a>
+<a class="l" href="#new">New here?</a>
+<a class="btn sm accent" href="#schedule">Book a class</a>
+</nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Strength &amp; conditioning</p>
+<h1 class="display">Book your<br>next session.</h1>
+</div>
+<div>
+<p class="lead">Small classes and proper coaching, from your first squat to your heaviest lift.</p>
+<div class="intro"><span class="tag"><i aria-hidden="true"></i>Your first class is free</span></div>
+</div>
+</div></section>
+
+<div class="toolbar" id="schedule"><div class="wrap">
+<div class="days" id="days" role="group" aria-label="Choose a day"></div>
+<div class="filters">
+<div class="chips" id="types" role="group" aria-label="Class type"></div>
+<div class="seg" id="times" role="group" aria-label="Time of day"></div>
+</div>
+</div></div>
+
+<section class="main"><div class="wrap">
+<div class="list">
+<div class="dayhead"><h2 class="display" id="dayTitle">Today</h2><span id="count" aria-live="polite"></span></div>
+<div id="results" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<aside class="aside" id="new">
+<div class="card dark">
+<p class="eyebrow">New here?</p>
+<h3 class="display">First class on us.</h3>
+<p>Pick any class from the timetable and choose "Free intro class" when you book. No card needed.</p>
+</div>
+<div class="card">
+<p class="eyebrow">How booking works</p>
+<ol class="steps">
+<li><b>1</b><span>Pick a day and a class that suits you.</span></li>
+<li><b>2</b><span>Choose a free intro, a drop-in or a class pack credit.</span></li>
+<li><b>3</b><span>Add your details and you're booked. It goes straight into your calendar.</span></li>
+</ol>
+</div>
+</aside>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<span>Halden Strength Club is a fictional studio made for this demo.</span>
+<span>Designed and built by <a href="/">Garrick Studios</a></span>
+</div></footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+<div class="sheet-in">
+<div class="sheet-head">
+<h2 id="sheetTitle">Book a class</h2>
+<button class="x" id="closeSheet" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div id="sheetContent" style="display:contents"></div>
+</div>
+</dialog>
+
+<script>
+/* ------------------------------------------------------------------
+   Data layer
+   The schedule uses the same shape as Mindbody Public API v6
+   GET /class/classes ("Classes" array). Set CONFIG.live to true once
+   the Cloudflare Worker proxy (see /integrations/mindbody-proxy.js)
+   is deployed with your API key, and the page reads real classes.
+------------------------------------------------------------------- */
+var CONFIG = { live: false, endpoint: '/api/mindbody/classes' };
+
+var CATALOG = {
+  'Strength Foundations': { type: 'Strength', intensity: 2, desc: 'Learn and build the big lifts: squat, hinge, press and pull, with coaching on every rep.' },
+  'Power Hour':           { type: 'Strength', intensity: 3, desc: 'Heavier strength work in small groups, finished with a short conditioning block.' },
+  'Engine':               { type: 'Conditioning', intensity: 3, desc: 'Intervals on the rower, bike and sled to build a bigger engine. Scaled to you.' },
+  'Burn 30':              { type: 'Conditioning', intensity: 3, desc: 'A fast 30-minute session for the lunch break. In, sweat, out.' },
+  'Team Engine':          { type: 'Conditioning', intensity: 2, desc: 'Partner and team workouts to finish the week. Bring a friend.' },
+  'Mobility & Core':      { type: 'Mobility', intensity: 1, desc: 'Move better and recover faster with guided mobility and core work.' },
+  'Open Gym':             { type: 'Open gym', intensity: 1, desc: 'Follow your own programme with a coach on the floor for help and spotting.' }
+};
+var COACHES = [['Maya','Okafor'],['Tom','Hartley'],['Lena','Brooks'],['Sam','Ito']];
+var WEEKDAY_SLOTS = [
+  [['09:00','Power Hour',60],['10:15','Mobility & Core',45],['11:00','Open Gym',120]],
+  [['06:00','Engine',45],['07:00','Strength Foundations',60],['09:30','Mobility & Core',45],['12:15','Burn 30',30],['17:30','Power Hour',60],['18:45','Engine',45],['19:45','Open Gym',75]],
+  [['06:00','Power Hour',60],['07:00','Engine',45],['09:30','Strength Foundations',60],['12:15','Burn 30',30],['17:30','Strength Foundations',60],['18:45','Engine',45],['19:45','Mobility & Core',45]],
+  [['06:00','Engine',45],['07:00','Power Hour',60],['09:30','Mobility & Core',45],['12:15','Burn 30',30],['17:30','Engine',45],['18:45','Power Hour',60],['19:45','Open Gym',75]],
+  [['06:00','Strength Foundations',60],['07:00','Engine',45],['09:30','Open Gym',120],['12:15','Burn 30',30],['17:30','Power Hour',60],['18:45','Strength Foundations',60],['19:45','Mobility & Core',45]],
+  [['06:00','Engine',45],['07:00','Power Hour',60],['12:15','Burn 30',30],['17:00','Engine',45],['18:00','Open Gym',90]],
+  [['08:00','Team Engine',60],['09:15','Strength Foundations',60],['10:30','Mobility & Core',45],['11:30','Open Gym',120]]
+];
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function localISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':00'; }
+function seeded(n){ var x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); }
+
+/* Sample data, shaped like Mindbody's GetClasses response */
+function sampleClasses(start){
+  var day = new Date(start), out = [], dayKey = day.getFullYear()*1000 + (day.getMonth()+1)*40 + day.getDate();
+  WEEKDAY_SLOTS[day.getDay()].forEach(function(s, i){
+    var hm = s[0].split(':'), st = new Date(day); st.setHours(+hm[0], +hm[1], 0, 0);
+    var en = new Date(st.getTime() + s[2]*60000), info = CATALOG[s[1]];
+    var cap = info.type === 'Open gym' ? 20 : 12, r = seeded(dayKey + i);
+    var left = r < 0.18 ? 0 : r < 0.42 ? 1 + Math.floor(r*10) % 3 : 4 + Math.floor(r*40) % 8;
+    var coach = COACHES[(day.getDay() + i) % COACHES.length];
+    out.push({
+      Id: dayKey * 10 + i, StartDateTime: localISO(st), EndDateTime: localISO(en),
+      MaxCapacity: cap, TotalBooked: cap - Math.min(left, cap), IsWaitlistAvailable: true, IsCanceled: false,
+      ClassDescription: { Name: s[1], Description: info.desc, Program: { Name: 'Classes' }, SessionType: { Name: info.type } },
+      Staff: { FirstName: coach[0], LastName: coach[1], DisplayName: coach[0] + ' ' + coach[1] },
+      Location: { Name: 'Halden Strength Club' }
+    });
+  });
+  return { Classes: out };
+}
+
+function fromMindbody(c){
+  var name = c.ClassDescription.Name, extra = CATALOG[name] || {};
+  var staff = c.Staff || {};
+  return {
+    id: c.Id, name: name,
+    type: (c.ClassDescription.SessionType && c.ClassDescription.SessionType.Name) || extra.type || 'Class',
+    coach: staff.DisplayName || [staff.FirstName, staff.LastName].join(' ').trim(),
+    start: new Date(c.StartDateTime), end: new Date(c.EndDateTime),
+    capacity: c.MaxCapacity, booked: c.TotalBooked,
+    waitlist: !!c.IsWaitlistAvailable, cancelled: !!c.IsCanceled,
+    desc: c.ClassDescription.Description || extra.desc || '', intensity: extra.intensity || 2
+  };
+}
+
+function getClasses(start, end){
+  if (CONFIG.live) {
+    var q = '?start=' + encodeURIComponent(localISO(start)) + '&end=' + encodeURIComponent(localISO(end));
+    return fetch(CONFIG.endpoint + q).then(function(r){ if (!r.ok) throw new Error('API ' + r.status); return r.json(); })
+      .then(function(j){ return (j.Classes || []).filter(function(c){ return !c.IsCanceled; }).map(fromMindbody); });
+  }
+  return new Promise(function(res){ setTimeout(function(){ res(sampleClasses(start).Classes.map(fromMindbody)); }, 280); });
+}
+
+/* ------------------------------------------------------------------
+   UI
+------------------------------------------------------------------- */
+var TYPES = ['All','Strength','Conditioning','Mobility','Open gym'];
+var TIMES = [['any','Any time'],['am','Morning'],['mid','Midday'],['pm','Evening']];
+var DAYS = [], today = new Date(); today.setHours(0,0,0,0);
+for (var i = 0; i < 7; i++){ var d = new Date(today); d.setDate(d.getDate() + i); DAYS.push(d); }
+var state = { day: 0, type: 'All', time: 'any', classes: [], booked: {}, current: null };
+var $ = function(id){ return document.getElementById(id); };
+var fmtTime = function(d){ return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+var fmtDay = function(d, long){ return d.toLocaleDateString('en-GB', long ? { weekday:'long', day:'numeric', month:'long' } : { weekday:'short' }); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function mins(c){ return Math.round((c.end - c.start) / 60000); }
+function left(c){ return Math.max(0, c.capacity - c.booked); }
+
+function renderDays(){
+  $('days').innerHTML = DAYS.map(function(d, i){
+    var top = i === 0 ? 'Today' : i === 1 ? 'Tmrw' : fmtDay(d);
+    return '<button class="day" data-i="'+i+'" aria-pressed="'+(state.day===i)+'" aria-label="'+esc(fmtDay(d,true))+'"><small>'+top+'</small><strong>'+d.getDate()+'</strong></button>';
+  }).join('');
+}
+function renderFilters(){
+  $('types').innerHTML = TYPES.map(function(t){ return '<button class="chip" data-t="'+t+'" aria-pressed="'+(state.type===t)+'">'+t+'</button>'; }).join('');
+  $('times').innerHTML = TIMES.map(function(t){ return '<button data-tm="'+t[0]+'" aria-pressed="'+(state.time===t[0])+'">'+t[1]+'</button>'; }).join('');
+}
+function inTime(c){
+  var h = c.start.getHours() + c.start.getMinutes()/60;
+  return state.time === 'any' || (state.time === 'am' && h < 11) || (state.time === 'mid' && h >= 11 && h < 16) || (state.time === 'pm' && h >= 16);
+}
+function cardHTML(c){
+  var past = c.start < new Date(), n = left(c), mine = state.booked[c.id];
+  var avail = n === 0 ? '<span class="avail full">Full · waitlist open</span>' : n <= 3 ? '<span class="avail low">'+n+(n===1?' spot':' spots')+' left</span>' : '<span class="avail">'+n+' spaces</span>';
+  var cta = mine ? '<span class="booked-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'+(mine==='waitlist'?'On waitlist':'Booked')+'</span>'
+    : past ? '<button class="btn sm" disabled>Started</button>'
+    : '<button class="btn sm '+(n===0?'ghost':'')+'" data-book="'+c.id+'" aria-label="'+(n===0?'Join waitlist for ':'Book ')+esc(c.name)+' at '+fmtTime(c.start)+'">'+(n===0?'Join waitlist':'Book')+'</button>';
+  var bars = ''; for (var k = 1; k <= 3; k++) bars += '<i class="'+(k<=c.intensity?'on':'')+'"></i>';
+  return '<article class="cls'+(past&&!mine?' past':'')+'">'
+    + '<div class="cls-time"><span class="t">'+fmtTime(c.start)+'</span><span class="d">'+mins(c)+' min</span></div>'
+    + '<div class="cls-main"><h3>'+esc(c.name)+'</h3><p>'+esc(c.type)+' · '+esc(c.coach)+'</p><span class="int" role="img" aria-label="Intensity '+c.intensity+' of 3">'+bars+'</span></div>'
+    + '<div class="cls-cta">'+(past||mine?'':avail)+cta+'</div></article>';
+}
+function renderList(){
+  var list = state.classes.filter(function(c){ return (state.type === 'All' || c.type === state.type) && inTime(c); });
+  var d = DAYS[state.day];
+  $('dayTitle').textContent = state.day === 0 ? 'Today' : state.day === 1 ? 'Tomorrow' : fmtDay(d, true).split(' ')[0];
+  $('count').textContent = fmtDay(d, true) + ' · ' + list.length + (list.length === 1 ? ' class' : ' classes');
+  $('results').innerHTML = list.length ? list.map(cardHTML).join('')
+    : '<div class="empty"><p>No classes match those filters on this day.</p><button class="btn sm ghost" id="reset">Show all classes</button></div>';
+}
+function load(){
+  $('results').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  var s = DAYS[state.day], e = new Date(s); e.setHours(23,59,59,0);
+  getClasses(s, e).then(function(cs){ state.classes = cs.sort(function(a,b){ return a.start - b.start; }); renderList(); })
+    .catch(function(){ $('results').innerHTML = '<div class="empty"><p>We couldn\'t load the timetable. Please try again.</p><button class="btn sm ghost" id="retry">Try again</button></div>'; });
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.i){ state.day = +t.dataset.i; renderDays(); load(); }
+  else if (t.dataset.t){ state.type = t.dataset.t; renderFilters(); renderList(); }
+  else if (t.dataset.tm){ state.time = t.dataset.tm; renderFilters(); renderList(); }
+  else if (t.id === 'reset'){ state.type = 'All'; state.time = 'any'; renderFilters(); renderList(); }
+  else if (t.id === 'retry'){ load(); }
+  else if (t.dataset.book){ openSheet(+t.dataset.book); }
+});
+
+/* booking sheet */
+var sheet = $('sheet');
+function openSheet(id){
+  var c = state.classes.find(function(x){ return x.id === id; }); if (!c) return;
+  state.current = c; renderForm(c);
+  document.body.classList.add('locked'); sheet.showModal();
+  var first = sheet.querySelector('input[name=opt]:checked'); if (first) first.focus();
+}
+function closeSheet(){ sheet.close(); }
+sheet.addEventListener('close', function(){ document.body.classList.remove('locked'); renderList(); });
+sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
+$('closeSheet').addEventListener('click', closeSheet);
+
+function renderForm(c){
+  var wl = left(c) === 0;
+  $('sheetTitle').textContent = wl ? 'Join the waitlist' : 'Book a class';
+  $('sheetContent').innerHTML =
+    '<form class="sheet-body" id="bookForm" novalidate>'
+    + '<div class="sum"><p class="eyebrow">'+esc(fmtDay(c.start,true))+'</p><h3 class="display">'+esc(c.name)+'</h3>'
+    + '<div class="meta"><span>'+fmtTime(c.start)+'–'+fmtTime(c.end)+'</span><span>'+esc(c.coach)+'</span><span>'+(wl?'Full, waitlist open':left(c)+' of '+c.capacity+' spaces left')+'</span></div>'
+    + '<p class="desc">'+esc(c.desc)+'</p></div>'
+    + (wl ? '<p class="note">We\'ll email you the moment a space opens, and you can confirm in one tap.</p>' :
+      '<fieldset><legend>How would you like to book?</legend>'
+      + optHTML('intro','Free intro class','New to Halden? Your first class is on us.','£0',true)
+      + optHTML('drop','Drop-in','Pay for this class only.','£16',false)
+      + optHTML('pack','Class pack credit','Uses 1 credit from your pack.','1 credit',false)
+      + '</fieldset>')
+    + '<fieldset><legend>Your details</legend><div class="grid2">'
+    + fieldHTML('first','First name','text','given-name') + fieldHTML('last','Last name','text','family-name')
+    + '</div><div style="height:12px"></div>' + fieldHTML('email','Email','email','email')
+    + '<label class="check"><input type="checkbox" name="terms" required><span>I agree to the studio\'s booking terms and health waiver.</span></label>'
+    + '<span class="err" id="err-terms"></span></fieldset>'
+    + '<p class="note" id="payNote" hidden>In the live version you\'d pay by card on the next step. That step is skipped in this demo.</p>'
+    + '</form>'
+    + '<div class="sheet-foot"><div class="total"><small>Total</small><strong id="total">'+(wl?'£0':'£0')+'</strong></div>'
+    + '<button class="btn accent" type="submit" form="bookForm" id="confirm">'+(wl?'Join waitlist':'Confirm booking')+'</button></div>';
+  var form = $('bookForm');
+  form.addEventListener('change', function(){
+    var o = form.querySelector('input[name=opt]:checked'); if (!o) return;
+    $('total').textContent = o.value === 'drop' ? '£16.00' : o.value === 'pack' ? '1 credit' : '£0';
+    $('payNote').hidden = o.value !== 'drop';
+  });
+  form.addEventListener('submit', function(e){ e.preventDefault(); submit(form, c, wl); });
+}
+function optHTML(v, t, s, p, on){ return '<label class="opt"><input type="radio" name="opt" value="'+v+'"'+(on?' checked':'')+'><span class="o"><b>'+t+'</b><span>'+s+'</span></span><span class="p">'+p+'</span></label>'; }
+function fieldHTML(n, l, type, ac){ return '<div class="field"><label for="f-'+n+'">'+l+'</label><input id="f-'+n+'" name="'+n+'" type="'+type+'" autocomplete="'+ac+'" required aria-describedby="err-'+n+'"><span class="err" id="err-'+n+'"></span></div>'; }
+
+function submit(form, c, wl){
+  var ok = true, firstBad = null;
+  function bad(n, msg){ var el = form.elements[n]; $('err-'+n).textContent = msg; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (msg){ ok = false; firstBad = firstBad || el; } }
+  bad('first', form.elements.first.value.trim() ? '' : 'Please add your first name.');
+  bad('last', form.elements.last.value.trim() ? '' : 'Please add your last name.');
+  bad('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim()) ? '' : 'Please add a valid email address.');
+  bad('terms', form.elements.terms.checked ? '' : 'Please agree to the terms to continue.');
+  if (!ok){ firstBad.focus(); return; }
+  var btn = $('confirm'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>' + (wl ? 'Joining…' : 'Booking…');
+  /* Live version: create or find the client, then add them to the class
+     (Mindbody v6: POST /client/addclient, POST /class/addclienttoclass). */
+  setTimeout(function(){
+    state.booked[c.id] = wl ? 'waitlist' : 'booked';
+    if (!wl) c.booked += 1;
+    success(c, wl, form.elements.first.value.trim());
+  }, 700);
+}
+function success(c, wl, first){
+  $('sheetTitle').textContent = wl ? 'You\'re on the list' : 'Booking confirmed';
+  $('sheetContent').innerHTML = '<div class="sheet-body"><div class="done">'
+    + '<span class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>'
+    + '<h3 class="display">'+(wl?'On the waitlist, ':'See you there, ')+esc(first)+'.</h3>'
+    + '<div class="sum" style="width:100%"><p class="eyebrow">'+esc(fmtDay(c.start,true))+'</p><h3 class="display" style="font-size:28px">'+esc(c.name)+'</h3>'
+    + '<div class="meta"><span>'+fmtTime(c.start)+'–'+fmtTime(c.end)+'</span><span>'+esc(c.coach)+'</span></div></div>'
+    + '<p class="note">'+(wl?'We\'ll email you if a space opens.':'A confirmation email is on its way.')+' In the live version this booking goes straight into the studio\'s Mindbody account.</p>'
+    + '<div class="row">'+(wl?'':'<button class="btn" id="ics">Add to calendar</button>')+'<button class="btn ghost" id="another">Book another class</button></div>'
+    + '</div></div>';
+  var ics = $('ics'); if (ics) ics.addEventListener('click', function(){ downloadICS(c); });
+  $('another').addEventListener('click', closeSheet);
+  ($('ics') || $('another')).focus();
+}
+function downloadICS(c){
+  var f = function(d){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'; };
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  var body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Garrick Studios//Halden demo//EN','BEGIN:VEVENT',
+    'UID:' + c.id + '@halden-demo.garrickstudios.com','DTSTAMP:' + stamp,'DTSTART:' + f(c.start),'DTEND:' + f(c.end),
+    'SUMMARY:' + c.name + ' at Halden','DESCRIPTION:Coach: ' + c.coach,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+  a.download = 'halden-' + c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+renderDays(); renderFilters(); load();
+</script>
+</body>
+</html>
